@@ -51,3 +51,31 @@ class TestExtract(unittest.TestCase):
             [{"alt_text": "", "url": "image.png"}],
             matches,
         )
+
+    
+    def test_extract_title(self):
+            markdown = "# Hello"
+            self.assertEqual(extract_title(markdown), "Hello")
+
+    def test_extract_title_with_whitespace(self):
+        markdown = "#    Hello World   "
+        self.assertEqual(extract_title(markdown), "Hello World")
+
+    def test_extract_title_with_multiple_lines(self):
+        markdown = """
+## Subtitle
+
+# Main Title
+
+Some content
+"""
+        self.assertEqual(extract_title(markdown), "Main Title")
+
+    def test_extract_title_without_h1(self):
+        markdown = """
+## Subtitle
+
+Some content
+"""
+        with self.assertRaises(Exception):
+            extract_title(markdown)
