@@ -1,3 +1,3 @@
 #!/bin/sh
 
-python3 src/main.py "/REPO_NAME/"
+python3 src/main.py "/static-site-generator/"
